@@ -1,0 +1,70 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+</head>
+<style>* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    height: 100vh;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    background: #f4f4f4;
+    font-family: system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Oxygen, Ubuntu, Cantarell, 'Open Sans', 'Helvetica Neue', sans-serif;
+}
+  
+  
+
+
+
+    
+</style>
+<body>
+    
+    <div class="slider">
+  <img id="slideImage" src="" alt="slider">
+  <h3 id="slideTitle"></h3>
+
+  <button onclick="slider.prev()">Prev</button>
+  <button onclick="slider.next()">Next</button>
+</div>
+
+    <script>
+const slider = {
+  index: 0,
+
+  slides: [
+    { img: "https://tse1.mm.bing.net/th/id/OIP.1hmQUsKQNWZCmLDe9JAv5QHaDl?pid=Api&P=0&h=180", title: "Slide One" },
+    { img: "https://tse3.mm.bing.net/th/id/OIP.1FhC_mF2aMKDKyVuj3OuBAHaE8?pid=Api&P=0&h3=180", title: "Slide Two" },
+    { img: "https://tse3.mm.bing.net/th/id/OIP.pFLl4PLrXMHF4oCxDBTtQgHaEK?pid=Api&P=0&h=180", title: "Slide Three" }
+    
+  ],
+
+  show() {
+    document.getElementById("slideImage").src = this.slides[this.index].img;
+    document.getElementById("slideTitle").innerText = this.slides[this.index].title;
+  },
+
+  next() {
+    this.index = (this.index + 1) % this.slides.length;
+    this.show();
+  },
+
+  prev() {
+    this.index = (this.index -1 + this.slides.length) % this.slides.length;
+    this.show();
+  }
+};
+
+slider.show();
+</script>
+
+</body>
+</html>
